@@ -8,8 +8,18 @@ public class Repository {
     private String name;
     private String fullName;
     private String description;
+
+    public String getCreated_at() {
+        return created_at;
+    }
+
+    public void setCreated_at(String created_at) {
+        this.created_at = created_at;
+    }
+
     private int stargazersCount;
     private String language;
+    private String created_at;
 
     public String getName() {
         return name;
