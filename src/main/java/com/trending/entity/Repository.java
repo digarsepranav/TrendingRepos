@@ -2,10 +2,12 @@ package com.trending.entity;
 
 import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
+import com.fasterxml.jackson.annotation.JsonProperty;
 
 @JsonIgnoreProperties(ignoreUnknown = true) // to specify jackson to ignore some fields that are unknown
 public class Repository {
     private String name;
+    @JsonProperty("full_name")
     private String fullName;
     private String description;
 
@@ -16,10 +18,21 @@ public class Repository {
     public void setCreated_at(String created_at) {
         this.created_at = created_at;
     }
-
+    @JsonProperty("stargazers_count")
     private int stargazersCount;
     private String language;
     private String created_at;
+
+    public String getUrl() {
+        return url;
+    }
+
+    public void setUrl(String url) {
+        this.url = url;
+    }
+
+    @JsonProperty("html_url")
+    private String url;
 
     public String getName() {
         return name;
